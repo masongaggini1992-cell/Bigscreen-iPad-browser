@@ -1,0 +1,18 @@
+name: Build BigScreen
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-26
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the app
+        run: |
+          unzip -o -q BigScreen.zip -d work
+          bash work/BigScreen/make-ipa.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BigScreen-ipa
+          path: work/BigScreen/BigScreen.ipa
+          if-no-files-found: error
